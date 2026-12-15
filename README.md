@@ -216,7 +216,7 @@ The following table summarizes the reported baseline model results.
 | Accuracy | 80.00% | 79.25% |
 | Churn Precision | 64.00% | 57.69% |
 | Churn Recall | 57.00% | 51.00% |
-| Churn F1-score | 61.00% | 62.5% |
+| Churn F1-score | 60.6% | 56.55% |
 
 ## 10. Classification Threshold Adjustment
 
