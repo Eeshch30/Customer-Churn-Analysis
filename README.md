@@ -1,51 +1,348 @@
 # Customer Churn Prediction & Business Analytics
 
-## Project Overview
+## 1. Project Overview
 
-Customer churn is one of the most important business challenges faced by subscription-based industries, particularly telecommunications. Understanding why customers discontinue their services allows businesses to identify retention opportunities and make better data-driven decisions.
+Customer churn is an important business problem for subscription-based industries, particularly telecommunications, where retaining existing customers is often more cost-effective than acquiring new ones.
 
-This project analyzes customer behaviour and predicts customer churn using **Python, SQL, Machine Learning, and Power BI**.
+This project analyzes customer behaviour and develops machine learning models to predict customer churn using exploratory data analysis (EDA), SQL analytics, statistical analysis, and data visualization.
 
-The objective is to identify patterns associated with customer churn, develop predictive models to identify customers at risk of leaving, and translate analytical findings into actionable business recommendations.
+The primary objective is to identify customer characteristics and behavioural patterns associated with churn, estimate the likelihood of individual customers leaving, and translate the findings into actionable business recommendations.
 
-## Problem Statement
+The project follows an end-to-end analytical workflow, beginning with data preparation and exploratory analysis and progressing towards predictive modelling, customer risk segmentation, and business intelligence reporting.
 
-Customer acquisition involves significant costs, making customer retention an important business priority.
+## 2. Business Problem
 
-This project investigates the following questions:
+Telecommunication companies face the challenge of identifying customers who are likely to discontinue their subscriptions.
 
-- Which customer segments experience the highest churn?
-- What customer characteristics and service-related factors are associated with churn?
-- Can machine learning models identify customers who are likely to leave?
-- How can businesses use these findings to improve customer retention?
+Identifying potential churners in advance can help businesses:
 
-## Dataset
+- Develop targeted customer-retention strategies.
+- Identify customers who may require additional support.
+- Understand the factors associated with customer dissatisfaction.
+- Prioritize high-risk customers.
+- Reduce potential revenue losses.
 
-**Dataset:** IBM Telco Customer Churn Dataset
+This project approaches churn prediction as a binary classification problem, where the objective is to predict whether a customer will leave the service.
 
-**Source:** [Kaggle – Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+## 3. Dataset
 
-The dataset contains customer-level information covering:
+**Source:** [Telco Customer Churn Dataset – Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
 
-- Demographics
-- Customer tenure
-- Contract types
-- Payment methods
-- Internet and additional services
-- Monthly and total charges
-- Customer churn status
+The dataset contains information about telecommunications customers, including demographic characteristics, subscription details, service usage, payment methods, and churn status.
 
-**Dataset size after cleaning:** 7,032 customer records.
+- Total observations: 7,043
+- Total features: 21
+- Target variable: `Churn`
 
-**Target variable:** `Churn`
+The target variable has two possible outcomes:
 
-- `Yes` – Customer discontinued the service.
-- `No` – Customer continued the service.
+- `Yes`: Customer discontinued the service.
+- `No`: Customer continued using the service.
 
-## Project Structure
+After data cleaning and preparation, 7,032 customer records were retained for analysis.
+
+## 4. Tools and Technologies
+
+| Tool | Purpose |
+|---|---|
+| Python | Data cleaning, EDA and machine learning |
+| Pandas & NumPy | Data manipulation and numerical computation |
+| Matplotlib & Seaborn | Exploratory data visualization |
+| Scikit-learn | Machine learning and model evaluation |
+| Oracle SQL | Data querying and business analysis |
+| SQL*Loader | Importing the cleaned dataset into Oracle |
+| Power BI | Interactive business intelligence dashboard |
+| Jupyter Notebook | Analysis and model development |
+
+## 5. Project Workflow
+
+The project was divided into the following stages:
+
+1. Data loading and inspection
+2. Data cleaning and preprocessing
+3. Exploratory Data Analysis
+4. SQL-based business analysis
+5. Feature preparation and machine learning
+6. Model evaluation and threshold adjustment
+7. Customer risk segmentation
+8. Power BI dashboard development
+9. Business interpretation and recommendations
+
+## 6. Data Cleaning and Preprocessing
+
+The initial dataset was inspected for missing values, inconsistent data types, duplicate records, and invalid entries.
+
+The preprocessing stage included:
+
+- Handling missing and blank values.
+- Converting numerical variables into appropriate data types.
+- Removing records with invalid or missing total charges where necessary.
+- Encoding categorical variables for machine learning.
+- Preparing the target variable for binary classification.
+- Separating features and target variables.
+- Splitting the dataset into training and testing sets.
+
+After cleaning, the final dataset contained 7,032 observations.
+
+## 7. Exploratory Data Analysis (EDA)
+
+EDA was conducted to understand customer behaviour and identify patterns associated with churn.
+
+The analysis examined the relationship between churn and several customer attributes.
+
+### Key Findings
+
+**Contract Type**
+
+Month-to-month customers exhibited a substantially higher churn rate than customers with longer-term contracts.
+
+| Contract Type | Churn Rate |
+|---|---:|
+| Month-to-month | 42.71% |
+| One year | 11.28% |
+| Two year | 2.85% |
+
+This suggests that customers without long-term contractual commitments are considerably more likely to discontinue their subscriptions.
+
+**Payment Method**
+
+Electronic check users recorded the highest churn rate.
+
+| Payment Method | Churn Rate |
+|---|---:|
+| Electronic check | 45.29% |
+| Mailed check | 19.20% |
+| Bank transfer (automatic) | 16.73% |
+| Credit card (automatic) | 15.25% |
+
+**Internet Service**
+
+Customers using fibre-optic internet exhibited a higher churn rate than DSL customers.
+
+| Internet Service | Churn Rate |
+|---|---:|
+| Fiber optic | 41.89% |
+| DSL | 19.00% |
+| No internet service | 7.43% |
+
+**Technical Support**
+
+Customers without technical support were more likely to churn.
+
+| Technical Support | Churn Rate |
+|---|---:|
+| No | 41.65% |
+| Yes | 15.20% |
+| No internet service | 7.43% |
+
+**Monthly Charges**
+
+Customers who churned had higher average monthly charges than customers who remained.
+
+| Customer Group | Average Monthly Charges |
+|---|---:|
+| Churned | 74.44 |
+| Retained | 61.31 |
+
+These observations suggest that contract duration, payment method, service type, technical support, and monthly charges are important variables to investigate when studying customer churn.
+
+## 8. SQL-Based Business Analysis
+
+Oracle SQL was used to perform additional business analysis on the cleaned customer dataset.
+
+The cleaned data was imported into an Oracle database using SQL*Loader.
+
+SQL queries were developed to examine:
+
+- Overall customer churn distribution.
+- Churn rates across contract types.
+- Payment-method-based churn patterns.
+- Churn across internet service categories.
+- The relationship between technical support and churn.
+- Average monthly charges among churned and retained customers.
+- Revenue distribution across customer groups.
+
+The SQL analysis provided an additional perspective on the findings obtained during Python-based EDA.
+
+## 9. Machine Learning
+
+The problem was approached as a binary classification task.
+
+Two classification algorithms were implemented:
+
+### Logistic Regression
+
+Logistic Regression was used as a baseline classification model to estimate the probability of customer churn.
+
+It also provides a relatively interpretable approach for understanding the relationship between customer characteristics and churn probability.
+
+### Random Forest
+
+Random Forest was implemented as an additional classification model.
+
+As an ensemble learning algorithm, it combines multiple decision trees and can capture nonlinear relationships and interactions between features.
+
+### Model Evaluation
+
+The models were evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- ROC-AUC
+
+Since customer churn datasets can have imbalanced target classes, accuracy alone is insufficient for evaluating model performance.
+
+### Why Recall Matters
+
+In customer-retention applications, failing to identify a customer who is actually going to churn can result in a missed opportunity for intervention.
+
+Recall measures the proportion of actual churners correctly identified by the model.
+
+A model with high accuracy but low churn recall may correctly classify most retained customers while failing to identify a substantial proportion of customers who are about to leave.
+
+However, precision is also important because incorrectly identifying customers as high-risk may lead to unnecessary retention campaigns and additional costs.
+
+The choice of classification threshold therefore involves balancing the cost of missed churners against the cost of unnecessary interventions.
+
+### Model Comparison
+
+The following table summarizes the reported baseline model results.
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 80.00% | 79.25% |
+| Churn Precision | 64.00% | 57.69% |
+| Churn Recall | 57.00% | 51.00% |
+| Churn F1-score | 61.00% | 62.5% |
+
+## 10. Classification Threshold Adjustment
+
+The default classification threshold of 0.50 was subsequently adjusted to 0.40 to investigate the effect of threshold selection on churn identification.
+
+The adjusted threshold produced the following results:
+
+| Metric | Threshold = 0.40 |
+|---|---:|
+| Accuracy | 78.25% |
+| Churn Precision | 57.69% |
+| Churn Recall | 68.18% |
+| Churn F1-score | 62.50% |
+| ROC-AUC | 0.8362 |
+
+Lowering the classification threshold increased the proportion of actual churners identified by the model, although it also resulted in a reduction in precision and overall accuracy.
+
+This illustrates the trade-off between identifying more potential churners and generating additional false-positive predictions.
+
+## 11. Customer Risk Segmentation
+
+Predicted churn probabilities were used to divide customers into different risk categories.
+
+The objective was to move beyond binary classification and create customer segments that could support targeted retention strategies.
+
+### Risk Segment Results
+
+| Risk Segment | Customers | Churn Rate | Average Predicted Probability |
+|---|---:|---:|---:|
+| Low | 855 | 10.50% | 9.60% |
+| Medium | 339 | 41.30% | 45.40% |
+| High | 205 | 66.80% | 68.50% |
+| Very High | 8 | 87.50% | 82.60% |
+
+The results indicate that customers assigned to higher-risk segments generally exhibited higher observed churn rates.
+
+This segmentation can help businesses prioritize retention efforts according to predicted customer risk.
+
+## 12. Power BI Dashboard
+
+Power BI was used to develop an interactive dashboard to present the findings of the customer churn analysis.
+
+The dashboard translates the results obtained through Python and SQL into a visual reporting format.
+
+The dashboard includes an executive overview and additional analytical views to help examine customer churn patterns.
+
+### Dashboard Screenshots
+
+The following section contains screenshots of the Power BI dashboard.
+
+#### 1. Executive Overview 
+
+<img width="1920" height="1080" alt="Screenshot (201)" src="https://github.com/user-attachments/assets/a23d2563-f1cf-4cc4-bebf-944fec82440e" />
+
+#### 2. Customer Churn Analysis
+
+<img width="1920" height="1080" alt="Screenshot (202)" src="https://github.com/user-attachments/assets/9351d773-82d0-4c58-bb9e-4fa2a3cb1ec2" />
+
+#### 3. Customer Risk Segmentation
+
+<img width="1920" height="1080" alt="Screenshot (203)" src="https://github.com/user-attachments/assets/865d7cee-d048-4e99-a86b-aea063f8f883" />
+
+## 13. Business Recommendations
+
+Based on the findings, the following recommendations can be considered:
+
+**1. Focus on Month-to-Month Customers**
+
+Customers with month-to-month contracts exhibit considerably higher churn rates. Targeted retention offers and incentives for longer-term subscriptions may help improve customer retention.
+
+**2. Investigate Electronic Check Users**
+
+The high churn rate among electronic check users suggests that payment-related customer behaviour deserves further investigation.
+
+**3. Improve Technical Support**
+
+Customers without technical support exhibit higher churn rates. Improving customer assistance and service quality may help address potential dissatisfaction.
+
+**4. Monitor High-Risk Customers**
+
+The predicted churn probabilities can be used to identify customers who may benefit from proactive retention interventions.
+
+**5. Review Pricing and Service Quality**
+
+The higher average monthly charges among churned customers suggest that pricing and perceived service value should be investigated further.
+
+These recommendations represent possible business interventions based on observed patterns, rather than proven causal effects.
+
+## 14. Limitations and Further Improvements
+
+Although the project demonstrates an end-to-end churn analysis workflow, several limitations remain.
+
+- The analysis uses a single telecommunications dataset and may not generalize to other industries.
+- The dataset contains limited information about customer satisfaction, competitor offerings, and external market conditions.
+- Observational relationships do not establish causality.
+- Classification performance depends on the selected decision threshold.
+- Model performance should ideally be assessed through stratified cross-validation rather than relying exclusively on a single train-test split.
+- Probability calibration should be evaluated to determine whether predicted churn probabilities accurately reflect observed churn frequencies.
+- Further investigation of feature importance, model interpretability, and customer-level retention strategies could improve the analysis.
+
+### Potential Data Leakage Considerations
+
+Data leakage occurs when information unavailable at prediction time is inadvertently used during model training or evaluation.
+
+Preprocessing operations, including imputation, scaling, and encoding, should be fitted using training data only and applied to the test data through an appropriate pipeline.
+
+Feature selection and hyperparameter tuning should also be performed without using information from the final test set.
+
+These considerations are important for obtaining a realistic estimate of how the model may perform on previously unseen customers.
+
+## 15. Conclusion
+
+This project demonstrates an end-to-end approach to customer churn analysis by combining exploratory data analysis, SQL-based business analysis, machine learning, and business intelligence reporting.
+
+The analysis identified several customer characteristics associated with higher churn rates, including contract type, payment method, internet service, technical support, and monthly charges.
+
+Logistic Regression and Random Forest were implemented to predict customer churn, while threshold adjustment and probability-based risk segmentation were explored to support customer-retention decisions.
+
+The integration of Python, Oracle SQL, and Power BI provided experience in multiple stages of the data analytics workflow, from data preparation and statistical analysis to predictive modelling and business reporting.
+
+The project also highlights the importance of evaluating classification models using appropriate metrics and interpreting predictive results within their business context.
+
+## 16. Repository Structure
 
 ```text
-Customer Churn Analysis/
+Customer-Churn-Analysis/
 │
 ├── 01_cleaning.ipynb
 ├── 02_eda.ipynb
@@ -56,287 +353,21 @@ Customer Churn Analysis/
 ├── sql/
 │   ├── 01_churn_analysis.sql
 │   ├── customer_churn.ctl
+│   ├── customer_churn.log
 │   └── sql_README.md
 │
-└── README.md
+├── dashboard/
+|   ├── Power BI dashboard
+│   └── screenshots
+│
+├── README.md
+└── .gitignore
 ```
 
-The Power BI dashboard is developed separately using the cleaned dataset.
-
-## Objectives
-
-### 1. Data Cleaning and Preparation
-
-- Load and inspect the original dataset.
-- Handle missing and invalid values.
-- Convert columns to appropriate data types.
-- Remove duplicate records.
-- Prepare the cleaned dataset for analysis and modelling.
-
-### 2. Exploratory Data Analysis (EDA)
-
-- Examine overall customer churn distribution.
-- Investigate churn across different contract types.
-- Analyze customer tenure and spending behaviour.
-- Explore demographic and service-related churn patterns.
-- Identify customer segments with elevated churn rates.
-
-### 3. SQL Analytics
-
-Use Oracle SQL to investigate customer behaviour and answer business questions.
-
-Analysis includes:
-
-- Overall churn distribution.
-- Churn by contract type.
-- Churn by payment method.
-- Churn by senior citizen status.
-- Churn across tenure groups.
-- Monthly and total charges by churn status.
-- Churn by internet service.
-- Churn by technical support and online security subscriptions.
-- Combined customer segment analysis.
-
-### 4. Machine Learning
-
-Develop and evaluate classification models to predict customer churn.
-
-Models implemented:
-
-- Logistic Regression
-- Random Forest
-
-Model evaluation metrics:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-
-Customer risk segmentation is also performed using predicted churn probabilities.
-
-### 5. Business Intelligence and Visualization
-
-Develop an interactive Power BI dashboard to communicate analytical findings and support business decision-making.
-
-## Technologies Used
-
-| Category | Tools |
-|---|---|
-| Programming | Python |
-| Data Manipulation | Pandas, NumPy |
-| Data Visualization | Matplotlib |
-| Machine Learning | Scikit-learn |
-| Database | Oracle Database, SQL |
-| Data Import | SQL*Loader |
-| Dashboarding | Microsoft Power BI |
-| Development Environment | Jupyter Notebook |
-
-## Project Workflow
-
-```text
-Raw Dataset
-     ↓
-Data Cleaning and Preparation
-     ↓
-Exploratory Data Analysis
-     ↓
-SQL-Based Business Analysis
-     ↓
-Machine Learning and Evaluation
-     ↓
-Customer Risk Segmentation
-     ↓
-Power BI Dashboard
-     ↓
-Business Insights and Recommendations
-```
-
-## Key Findings
-
-The analysis identified several patterns associated with customer churn.
-
-### Overall Churn
-
-- Total customers: 7,032
-- Churned customers: 1,869
-- Retained customers: 5,163
-- Overall churn rate: **26.58%**
-
-### Contract Type
-
-| Contract Type | Churn Rate |
-|---|---:|
-| Month-to-month | 42.71% |
-| One year | 11.28% |
-| Two year | 2.85% |
-
-Month-to-month customers demonstrate substantially higher churn than customers with longer-term contracts.
-
-### Customer Tenure
-
-| Tenure Group | Churn Rate |
-|---|---:|
-| 0–12 months | 47.68% |
-| 13–24 months | 28.71% |
-| 25–48 months | 20.39% |
-| 49–72 months | 9.51% |
-
-Customers with shorter tenure exhibit higher churn rates, highlighting the importance of early customer engagement and retention.
-
-### Payment Method
-
-| Payment Method | Churn Rate |
-|---|---:|
-| Electronic check | 45.29% |
-| Mailed check | 19.20% |
-| Bank transfer (automatic) | 16.73% |
-| Credit card (automatic) | 15.25% |
-
-Electronic-check customers have the highest observed churn rate among the payment categories.
-
-### Internet Service
-
-| Internet Service | Churn Rate |
-|---|---:|
-| Fiber optic | 41.89% |
-| DSL | 19.00% |
-| No internet service | 7.43% |
-
-Fiber-optic customers exhibit a higher churn rate than the other internet-service categories.
-
-### Additional Service-Related Findings
-
-- Customers without technical support have a churn rate of 41.65%, compared with 15.20% among customers subscribed to technical support.
-- Customers without online security have a churn rate of 41.78%, compared with 14.64% among subscribed customers.
-- Average monthly charges are higher among churned customers (74.44) than retained customers (61.31).
-
-These findings represent observed associations and should not be interpreted as evidence of causation.
-
-## Machine Learning Results
-
-Logistic Regression and Random Forest were implemented to predict customer churn.
-
-### Model Performance
-
-**Logistic Regression – Baseline**
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 80% |
-| Precision (Churn) | 64% |
-| Recall (Churn) | 57% |
-| F1-score (Churn) | 0.61 |
-| ROC-AUC | 0.836 |
-
-**Random Forest**
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 79.25% |
-| Recall (Churn) | 51% |
-
-A threshold-adjusted Logistic Regression model was also evaluated to improve the identification of customers likely to churn.
-
-At a classification threshold of 0.40:
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 78.25% |
-| Precision (Churn) | 57.69% |
-| Recall (Churn) | 68.18% |
-| F1-score (Churn) | 0.625 |
-
-The threshold-adjusted model improves churn recall compared with the baseline Logistic Regression model, while accepting a reduction in overall accuracy.
-
-*Note: The reported risk segmentation and actual churn rates are based on the 1,407 observations in the model's test set.*
-
-## Customer Risk Segmentation
-
-Customers in the test set were grouped into four risk categories based on their predicted churn probabilities.
-
-| Risk Segment | Customers | Actual Churn Rate |
-|---|---:|---:|
-| Low | 855 | 10.53% |
-| Medium | 339 | 41.30% |
-| High | 205 | 66.83% |
-| Very High | 8 | 87.50% |
-
-The observed churn rate increases across the risk categories, indicating that the model's segmentation distinguishes groups with different levels of actual churn.
-
-## Power BI Dashboard
-
-An interactive three-page Power BI dashboard was developed.
-
-### Page 1 – Executive Dashboard
-
-Provides an overview of customer churn through:
-
-- Total customer count.
-- Churned and retained customer counts.
-- Overall churn rate.
-- Customer churn distribution.
-- Churn rate by contract type.
-- Churn rate by customer tenure.
-- Key business findings.
-
-### Page 2 – Churn Drivers
-
-Examines factors associated with customer churn through:
-
-- Churn rate by payment method.
-- Churn rate by internet service.
-- Churn rate by technical support subscription.
-- Churn rate by online security subscription.
-- Average monthly charges by churn status.
-- Churn rate by senior citizen status.
-
-### Page 3 – Risk Segmentation
-
-Focuses on identifying and understanding customer groups with elevated churn risk through:
-
-- Customer distribution by predicted risk segment.
-- Actual churn rate by predicted risk segment.
-- Customer count by risk segment and churn status.
-- Churn rate across contract and internet-service combinations.
-- Analysis of a high-churn customer segment.
-- Retention recommendations.
-
-## Key Business Recommendations
-
-Based on the observed patterns, the following strategies could be considered:
-
-1. **Strengthen early-tenure retention:** Develop onboarding and engagement initiatives for customers during their first year.
-
-2. **Encourage longer-term contracts:** Explore incentives and service benefits that encourage customers to move from month-to-month contracts to longer-term subscriptions.
-
-3. **Prioritize high-risk customers:** Use model-generated churn probabilities to identify customers who may benefit from targeted retention campaigns.
-
-4. **Review payment experiences:** Investigate whether the electronic-check payment experience is associated with customer dissatisfaction or increased churn.
-
-5. **Evaluate additional service adoption:** Examine the relationship between technical support, online security subscriptions, and customer retention.
-
-6. **Develop targeted retention strategies:** Prioritize customer segments exhibiting particularly high observed churn rates rather than relying exclusively on overall churn statistics.
-
-## Future Improvements
-
-Potential extensions to the project include:
-
-- Hyperparameter tuning and cross-validation.
-- Additional classification models, including XGBoost.
-- Improved feature engineering.
-- Model explainability using SHAP.
-- More robust probability calibration.
-- Integration of predictions into an interactive application.
-- Deployment using Streamlit.
-- Development of a repeatable customer churn prediction pipeline.
-
-## Author
+## 17. Author
 
 **Eeshani Chakraborty**
 
-M.Sc. Data Science  
-St. Xavier's College (Autonomous), Kolkata
+M.Sc. Data Science
 
-
+GitHub: [Eeshch30](https://github.com/Eeshch30)
